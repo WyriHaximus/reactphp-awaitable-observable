@@ -58,6 +58,9 @@ CurlHandle
 CurlMultiHandle
 CurlShareHandle
 DAYS_PER_WEEK
+DEEPCLONE_HYDRATE_CALL_HOOKS
+DEEPCLONE_HYDRATE_NO_LAZY_INIT
+DEEPCLONE_HYDRATE_PRESERVE_REFS
 DOMAttr
 DOMCdataSection
 DOMCharacterData
@@ -480,6 +483,7 @@ after
 after_ci
 after_last
 after_last_ci
+agent-detector
 all
 always_assert
 andanyotherargs
@@ -755,6 +759,7 @@ atleast
 atleastonce
 atmost
 await
+awaitable
 awaitobservable
 azjezz
 b
@@ -1112,6 +1117,9 @@ decode
 decode_special_characters
 deep-copy
 deep_copy
+deepclone_from_array
+deepclone_hydrate
+deepclone_to_array
 deepcopy
 default_timezone
 define
@@ -1620,6 +1628,7 @@ highlight_file
 highlight_string
 hmac
 hook
+hooks
 hrtime
 html
 html_entity_decode
@@ -1687,6 +1696,8 @@ imageavif
 imagebmp
 imagechar
 imagecharup
+imagecolorallocate
+imagecolorallocatealpha
 imagecolorat
 imagecolordeallocate
 imagecolormatch
@@ -2053,6 +2064,7 @@ ldap_get_entries
 ldap_get_option
 ldap_get_values
 ldap_get_values_len
+ldap_list
 ldap_mod_add
 ldap_mod_del
 ldap_mod_replace
@@ -2060,8 +2072,10 @@ ldap_modify_batch
 ldap_next_attribute
 ldap_parse_exop
 ldap_parse_result
+ldap_read
 ldap_rename
 ldap_sasl_bind
+ldap_search
 ldap_set_option
 ldap_unbind
 leaf
@@ -2100,6 +2114,7 @@ locale_get_keywords
 locale_get_primary_language
 locale_get_region
 locale_get_script
+locale_is_right_to_left
 locale_lookup
 locale_parse
 locale_set_default
@@ -2734,6 +2749,7 @@ pi
 pipe
 pipeline
 polyfill-ctype
+polyfill-deepclone
 polyfill-intl-grapheme
 polyfill-intl-normalizer
 polyfill-mbstring
@@ -3485,7 +3501,6 @@ swoole_async_writefile
 swoole_event_defer
 swoole_event_del
 swoole_event_write
-symbol-parser
 symfony
 symlink
 symplify
@@ -3755,6 +3770,7 @@ vec
 vector
 verify
 version
+version-requirement
 version_compare
 vfprintf
 vhosts

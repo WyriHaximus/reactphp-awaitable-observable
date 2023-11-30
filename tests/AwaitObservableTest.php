@@ -8,6 +8,7 @@ use Exception;
 use PHPUnit\Framework\Attributes\Test;
 use React\EventLoop\Loop;
 use React\EventLoop\TimerInterface;
+use React\Promise\PromiseInterface;
 use Rx\Observable;
 use Rx\Scheduler\ImmediateScheduler;
 use Rx\Subject\Subject;
@@ -18,6 +19,7 @@ use function range;
 use function React\Async\async;
 use function React\Async\await;
 use function WyriHaximus\React\awaitObservable;
+use function WyriHaximus\React\futurePromise;
 
 final class AwaitObservableTest extends AsyncTestCase
 {
@@ -144,37 +146,33 @@ final class AwaitObservableTest extends AsyncTestCase
     }
 
     #[Test]
-    public function break(): void
+    public function foreachBreakDisposesSubscription(): void
     {
         $observable = new Subject();
-        $iterator   = new AwaitingIterator($observable);
-
-        $count = 0;
-        Loop::addPeriodicTimer(0.1, static function (TimerInterface $timer) use ($observable, &$count): void {
-            $observable->onNext($count++);
-
-            if ($count <= 13) {
-                return;
-            }
-
-            Loop::cancelTimer($timer);
+        Loop::futureTick(static function () use ($observable): void {
+            $observable->onNext('first');
         });
 
-        self::assertSame(3, await(async(static function () use ($iterator): int {
-            $count = 0;
-            /** @phpstan-ignore foreach.unusedValue */
-            foreach ($iterator as $unusedValue) {
-                $count++;
-                if ($count < 3) {
-                    continue;
+        self::assertSame(
+            ['first'],
+            await(async(static function () use ($observable): array {
+                $received = [];
+
+                foreach (awaitObservable($observable) as $value) {
+                    $received[] = $value;
+                    break;
                 }
 
-                /** @phpstan-ignore method.deprecated */
-                $iterator->break();
-            }
+                await(futurePromise()->then(static fn (): PromiseInterface => futurePromise()));
 
-            return $count;
-        })()));
+                $observable->onNext('ignored-after-foreach-break');
+                $observable->onNext('also-ignored');
+
+                self::assertFalse($observable->hasObservers());
+
+                return $received;
+            })()),
+        );
     }
 
     #[Test]
