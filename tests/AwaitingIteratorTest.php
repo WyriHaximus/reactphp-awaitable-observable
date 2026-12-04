@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace WyriHaximus\Tests\React;
 
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\IgnoreDeprecations;
 use PHPUnit\Framework\Attributes\Test;
 use React\EventLoop\Loop;
 use React\Promise\PromiseInterface;
@@ -60,6 +61,7 @@ final class AwaitingIteratorTest extends AsyncTestCase
         self::assertFalse($ai->valid());
     }
 
+    #[IgnoreDeprecations('AwaitingIterator::break')]
     #[Test]
     public function breakDisposesSubscriptionSoFurtherUpstreamItemsAreIgnored(): void
     {
