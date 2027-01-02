@@ -45,7 +45,7 @@ Please see the [contribution guidelines](CONTRIBUTING.md) for details.
 
 ## License
 
-Copyright 2026 [Cees-Jan Kiewiet](https://wyrihaximus.net/)
+Copyright 2027 [Cees-Jan Kiewiet](https://wyrihaximus.net/)
 
 <!-- vale proselint.CurlyQuotes = NO -->
 <!-- vale write-good = NO -->
